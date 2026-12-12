@@ -1,0 +1,23 @@
+:root {
+  /* Official JainLaundry Brand Colors */
+  --jl-navy: #0b1f4b;
+  --jl-navy-deep: #071536;
+  --jl-navy-soft: #15316e;
+  --jl-cyan: #1aa3d9;
+  --jl-cyan-dark: #1186b5;
+  --jl-light-blue: #bde6f5;
+  --jl-light-blue-soft: #e6f6fc;
+  --jl-ivory: #fdf9f3;
+  --jl-ivory-card: #fffdf9;
+
+  /* Hairlines & Surfaces */
+  --jl-border: rgba(11, 31, 75, 0.12);
+  --jl-border-strong: rgba(11, 31, 75, 0.22);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,81 @@
+import { NAV_ITEMS, UPCOMING_PAGES } from '../../data/navigation';
+import { BRAND } from '../../utils/constants';
+
+export function Footer({ onNavigateSection, onNavigatePage }) {
+  return (
+    <footer className="border-t border-[#BDE6F5]/15 bg-[#071536] text-[#FDF9F3]/85">
+      <div className="w-full px-5 py-14 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <div className="rounded-xl bg-[#FDF9F3] p-2">
+                <img
+                  src={BRAND.logoSrc}
+                  alt="JainLaundry"
+                  className="h-10 w-10 object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-display text-xl font-extrabold tracking-[0.06em] text-[#FDF9F3]">
+                  JAIN
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.34em] uppercase text-[#1AA3D9]">
+                  LAUNDRY
+                </span>
+              </div>
+            </div>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#BDE6F5]/75">
+              {BRAND.supportingLine} Built on trust, clean water freshness, and thoughtful doorstep
+              garment care.
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1AA3D9]">
+              Landing Sections
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateSection(item.sectionId)}
+                    className="font-medium text-[#FDF9F3]/80 transition hover:text-[#1AA3D9] cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1AA3D9]">
+              Upcoming Pages (Text Preview)
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+              {UPCOMING_PAGES.map((page) => (
+                <li key={page.path}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePage(page.path)}
+                    className="text-left font-medium text-[#FDF9F3]/75 transition hover:text-[#1AA3D9] cursor-pointer"
+                  >
+                    {page.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#BDE6F5]/15 pt-6 text-xs text-[#BDE6F5]/60 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} JainLaundry. All rights reserved.</p>
+          <p className="font-semibold tracking-wide text-[#BDE6F5]">
+            {BRAND.tagline}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

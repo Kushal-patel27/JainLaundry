@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "./variables.css";
+@import "./typography.css";
+@import "./animations.css";
+@import "./responsive.css";
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    background-color: var(--jl-ivory);
+    color: var(--jl-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--jl-light-blue);
+    color: var(--jl-navy);
+  }
+}
+
+/* Crisp subtle dot grid using light blue over warm off-white */
+.fresh-grid-bg {
+  background-image: radial-gradient(rgba(26, 163, 217, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Soft water-glow accent */
+.water-halo {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(189, 230, 245, 0.65) 0%,
+    rgba(189, 230, 245, 0.2) 48%,
+    rgba(253, 249, 243, 0) 75%
+  );
+}
