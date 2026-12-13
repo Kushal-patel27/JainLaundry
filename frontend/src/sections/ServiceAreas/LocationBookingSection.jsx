@@ -16,12 +16,16 @@ export function LocationBookingSection({
   selectedService,
   onSelectService,
 }) {
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
   const [preferredWindow, setPreferredWindow] = useState(PICKUP_WINDOWS[0]);
   const [garmentNote, setGarmentNote] = useState('');
   const [validationError, setValidationError] = useState(null);
   const [copiedDraft, setCopiedDraft] = useState(false);
 
   const whatsAppUrl = buildWhatsAppRequestUrl({
+    name: customerName,
+    phone: customerPhone,
     area: selectedArea,
     service: selectedService,
     preferredWindow,
@@ -29,25 +33,41 @@ export function LocationBookingSection({
   });
 
   const handleWhatsAppClick = (event) => {
-    const check = validatePickupRequest({ area: selectedArea, service: selectedService });
+    const check = validatePickupRequest({
+      name: customerName,
+      phone: customerPhone,
+      area: selectedArea,
+      service: selectedService,
+    });
     if (!check.isValid) {
       event.preventDefault();
-      setValidationError(check.errors.area || check.errors.service);
+      setValidationError(
+        check.errors.name || check.errors.phone || check.errors.area || check.errors.service,
+      );
       return;
     }
     setValidationError(null);
   };
 
   const handleCopySummary = async () => {
-    const check = validatePickupRequest({ area: selectedArea, service: selectedService });
+    const check = validatePickupRequest({
+      name: customerName,
+      phone: customerPhone,
+      area: selectedArea,
+      service: selectedService,
+    });
     if (!check.isValid) {
-      setValidationError(check.errors.area || check.errors.service);
+      setValidationError(
+        check.errors.name || check.errors.phone || check.errors.area || check.errors.service,
+      );
       return;
     }
     setValidationError(null);
 
     const summary = [
       'JainLaundry Pickup Request Draft',
+      `Name: ${customerName.trim()}`,
+      `Phone: ${customerPhone.trim()}`,
       `Locality: ${selectedArea}`,
       `Service: ${selectedService}`,
       `Preferred Window: ${preferredWindow}`,
@@ -128,17 +148,53 @@ export function LocationBookingSection({
             className="lg:col-span-7"
           >
             <div className="rounded-[2rem] border-2 border-[#0B1F4B]/14 bg-[#FDF9F3] p-6 shadow-[0_24px_54px_-24px_rgba(11,31,75,0.22)] sm:p-10">
-              <div className="flex items-center justify-between border-b border-[#0B1F4B]/12 pb-5">
+              <div className="border-b border-[#0B1F4B]/12 pb-5">
                 <span className="font-display text-2xl font-bold text-[#0B1F4B]">
                   Pickup Request Builder
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#BDE6F5]/65 px-3 py-1 text-[11px] font-bold text-[#0B1F4B]">
-                  <span className="h-2 w-2 rounded-full bg-[#1AA3D9]" />
-                  WhatsApp Ready
                 </span>
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="booking-name"
+                    className="block text-[11px] font-bold tracking-[0.18em] uppercase text-[#0B1F4B]/70"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="booking-name"
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => {
+                      setCustomerName(e.target.value);
+                      setValidationError(null);
+                    }}
+                    placeholder="Enter your full name"
+                    className="mt-2 w-full rounded-xl border border-[#0B1F4B]/20 bg-[#FFFDF9] px-4 py-3 text-sm font-medium text-[#0B1F4B] placeholder:text-[#0B1F4B]/40 focus:border-[#1AA3D9] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="booking-phone"
+                    className="block text-[11px] font-bold tracking-[0.18em] uppercase text-[#0B1F4B]/70"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    id="booking-phone"
+                    type="tel"
+                    value={customerPhone}
+                    onChange={(e) => {
+                      setCustomerPhone(e.target.value);
+                      setValidationError(null);
+                    }}
+                    placeholder="Enter your 10-digit mobile number"
+                    className="mt-2 w-full rounded-xl border border-[#0B1F4B]/20 bg-[#FFFDF9] px-4 py-3 text-sm font-medium text-[#0B1F4B] placeholder:text-[#0B1F4B]/40 focus:border-[#1AA3D9] focus:outline-none"
+                  />
+                </div>
+
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="booking-area"

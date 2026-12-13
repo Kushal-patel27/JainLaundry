@@ -50,18 +50,16 @@ export function HeroSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#1AA3D9]/35 bg-[#BDE6F5]/45 px-4 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#1AA3D9]" />
-              <span className="font-display text-xs font-extrabold tracking-[0.08em] text-[#0B1F4B]">
+            <div className="inline-flex items-baseline gap-2">
+              <span className="font-display text-sm font-extrabold tracking-[0.12em] text-[#0B1F4B] sm:text-base">
                 JAIN
               </span>
-              <span className="h-3 w-px bg-[#0B1F4B]/25" />
-              <span className="font-sans-ui text-[10px] font-bold tracking-[0.34em] uppercase text-[#0B1F4B]">
+              <span className="font-sans-ui text-sm font-semibold tracking-[0.2em] text-[#0B1F4B] sm:text-base">
                 LAUNDRY
               </span>
             </div>
 
-            <h1 className="font-display mt-5 text-[3rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#0B1F4B] sm:text-[4rem] xl:text-[4.75rem]">
+            <h1 className="font-display mt-3.5 text-[2.75rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0B1F4B] sm:text-[3.75rem] xl:text-[4.25rem]">
               Care Beyond{' '}
               <span className="relative inline-block text-[#1AA3D9]">
                 Clean.
@@ -84,7 +82,7 @@ export function HeroSection({
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-[#0B1F4B]/78 sm:text-[1.125rem]">
+            <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-[#0B1F4B]/78 sm:text-lg">
               Thoughtful laundry and garment care, delivered with convenience.
             </p>
           </motion.div>
@@ -172,11 +170,10 @@ export function HeroSection({
                       key={loc}
                       type="button"
                       onClick={() => onSelectArea(loc)}
-                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
-                        isActive
-                          ? 'bg-[#1AA3D9] text-[#FDF9F3]'
-                          : 'bg-[#BDE6F5]/45 text-[#0B1F4B] hover:bg-[#BDE6F5]'
-                      }`}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${isActive
+                        ? 'bg-[#1AA3D9] text-[#FDF9F3]'
+                        : 'bg-[#BDE6F5]/45 text-[#0B1F4B] hover:bg-[#BDE6F5]'
+                        }`}
                     >
                       {shortLabel}
                     </button>
@@ -189,7 +186,7 @@ export function HeroSection({
 
         {/* Right Column: Balanced Interactive Laundry Studio */}
         <div className="relative lg:col-span-6">
-          <div className="relative w-full max-w-[660px] lg:ml-auto rounded-[2rem] border border-[#0B1F4B]/12 bg-gradient-to-b from-[#BDE6F5]/40 via-[#FDF9F3] to-[#BDE6F5]/25 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(11,31,75,0.2)]">
+          <div className="relative w-full max-w-[660px] lg:ml-auto">
             <div className="flex items-center justify-between pb-2">
               <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#0B1F4B]">
                 <span className="h-2 w-2 rounded-full bg-[#1AA3D9] animate-pulse" />
@@ -234,11 +231,10 @@ export function HeroSection({
                     key={mode.id}
                     type="button"
                     onClick={() => setCycleMode(mode.id)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.04em] transition cursor-pointer ${
-                      active
-                        ? 'bg-[#0B1F4B] text-[#FDF9F3] shadow-sm'
-                        : 'bg-[#FDF9F3] text-[#0B1F4B] border border-[#0B1F4B]/15 hover:border-[#1AA3D9]'
-                    }`}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.04em] transition cursor-pointer ${active
+                      ? 'bg-[#0B1F4B] text-[#FDF9F3] shadow-sm'
+                      : 'bg-[#FDF9F3] text-[#0B1F4B] border border-[#0B1F4B]/15 hover:border-[#1AA3D9]'
+                      }`}
                   >
                     {mode.label}
                   </button>

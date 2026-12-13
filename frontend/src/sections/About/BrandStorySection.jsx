@@ -56,8 +56,7 @@ export function BrandStorySection() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <span className="kicker-pill inline-flex items-center gap-2 rounded-full border border-[#BDE6F5]/30 bg-[#1AA3D9]/20 px-3.5 py-1 text-[#BDE6F5]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
+            <span className="kicker-pill text-[#BDE6F5]">
               Our Philosophy
             </span>
             <h2 className="font-display mt-4 text-4xl font-extrabold leading-[1.06] text-[#FDF9F3] sm:text-5xl">

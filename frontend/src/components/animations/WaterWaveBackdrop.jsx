@@ -37,8 +37,69 @@ export function WaterWaveBackdrop() {
 /**
  * Precision-aligned 4-step wavy journey connector:
  * - Wavy SVG curve spans from col-1 center (12.5%) to col-4 center (87.5%), crossing y=24 at 0%, 33.3%, 66.7%, 100%.
- * - Step nodes are HTML circles aligned over each card column so they never stretch on wide screens.
+ * - Floating step icons are centered over each card column so they never stretch on wide screens.
  */
+function renderTimelineIcon(step) {
+  const commonProps = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    xmlns: 'http://www.w3.org/2000/svg',
+    className: 'h-7 w-7',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  };
+
+  switch (step) {
+    case '01':
+      return (
+        <svg {...commonProps}>
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M8 2.5v4M16 2.5v4M3 9.5h18" stroke="#0B1F4B" strokeWidth="1.9" />
+          <rect x="7" y="12.5" width="3.5" height="3.5" rx="0.8" fill="#1AA3D9" />
+          <path d="M13.5 14.25h3.5" stroke="#1AA3D9" strokeWidth="1.9" />
+        </svg>
+      );
+    case '02':
+      return (
+        <svg {...commonProps}>
+          <path d="M2 6.5h11.5v9H2z" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M13.5 9.5h4.2l3.3 3.4v2.6h-7.5v-6z" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M15.5 11.5h3" stroke="#1AA3D9" strokeWidth="1.9" />
+          <circle cx="6.5" cy="17.5" r="2" stroke="#0B1F4B" strokeWidth="1.9" />
+          <circle cx="17" cy="17.5" r="2" stroke="#0B1F4B" strokeWidth="1.9" />
+          <circle cx="6.5" cy="17.5" r="0.7" fill="#1AA3D9" />
+          <circle cx="17" cy="17.5" r="0.7" fill="#1AA3D9" />
+        </svg>
+      );
+    case '03':
+      return (
+        <svg {...commonProps}>
+          <rect x="4" y="2.5" width="16" height="19" rx="2.5" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M4 7.5h16" stroke="#0B1F4B" strokeWidth="1.9" />
+          <circle cx="8" cy="5" r="0.9" fill="#1AA3D9" />
+          <path d="M13.5 5h3" stroke="#1AA3D9" strokeWidth="1.8" />
+          <circle cx="12" cy="14.2" r="4.5" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path
+            d="M8.7 14.4c1-1.1 2.2-1.1 3.3 0s2.3 1.1 3.3 0"
+            stroke="#1AA3D9"
+            strokeWidth="1.8"
+          />
+        </svg>
+      );
+    case '04':
+    default:
+      return (
+        <svg {...commonProps}>
+          <path d="M12 2.5 3.5 7v10L12 21.5l3.2-1.7" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M20.5 13V7L12 2.5" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" stroke="#0B1F4B" strokeWidth="1.9" />
+          <path d="M7.75 4.75 16.25 9.25" stroke="#1AA3D9" strokeWidth="1.8" />
+          <path d="M15.2 18.2l2 2 4-4" stroke="#1AA3D9" strokeWidth="2.1" />
+        </svg>
+      );
+  }
+}
+
 export function ContinuousJourneyConnector() {
   const nodes = ['01', '02', '03', '04'];
 
@@ -75,7 +136,7 @@ export function ContinuousJourneyConnector() {
         />
       </svg>
 
-      {/* Crisp true-circle step nodes centered over each card */}
+      {/* Floating step icons centered over each card */}
       {nodes.map((step, idx) => (
         <div key={step} className="relative z-10 flex justify-center">
           <motion.div
@@ -83,9 +144,9 @@ export function ContinuousJourneyConnector() {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.45, delay: idx * 0.15 }}
-            className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0B1F4B] bg-[#FDF9F3] shadow-sm"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-[#1AA3D9]" />
+            {renderTimelineIcon(step)}
           </motion.div>
         </div>
       ))}

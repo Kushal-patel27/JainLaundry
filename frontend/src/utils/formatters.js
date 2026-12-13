@@ -1,7 +1,16 @@
-export function buildWhatsAppRequestUrl({ area, service, garmentNote, preferredWindow }) {
+export function buildWhatsAppRequestUrl({
+  name,
+  phone,
+  area,
+  service,
+  garmentNote,
+  preferredWindow,
+}) {
   const lines = [
     'Hello JainLaundry,',
     'I would like to request a garment pickup:',
+    name ? `- Name: ${name.trim()}` : null,
+    phone ? `- Phone: ${phone.trim()}` : null,
     area ? `- Area / Locality: ${area}` : '- Area / Locality: (Please confirm service coverage)',
     service ? `- Service: ${service}` : '- Service: To be discussed',
     preferredWindow ? `- Preferred Window: ${preferredWindow}` : null,

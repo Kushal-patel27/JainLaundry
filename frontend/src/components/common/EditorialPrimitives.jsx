@@ -11,10 +11,7 @@ export function EditorialSectionHeader({
   const alignClass = align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
   const widthClass = wide ? 'max-w-3xl' : 'max-w-2xl';
   const titleColor = theme === 'dark' ? 'text-[#FDF9F3]' : 'text-[#0B1F4B]';
-  const kickerColor =
-    theme === 'dark'
-      ? 'bg-[#1AA3D9]/20 text-[#BDE6F5] border-[#BDE6F5]/30'
-      : 'bg-[#BDE6F5]/55 text-[#0B1F4B] border-[#1AA3D9]/35';
+  const kickerColor = theme === 'dark' ? 'text-[#BDE6F5]' : 'text-[#0B1F4B]';
   const bodyColor = theme === 'dark' ? 'text-[#BDE6F5]/85' : 'text-[#0B1F4B]/75';
 
   return (
@@ -25,14 +22,7 @@ export function EditorialSectionHeader({
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`flex ${widthClass} flex-col ${alignClass}`}
     >
-      {kicker && (
-        <span
-          className={`kicker-pill inline-flex items-center gap-2 rounded-full border px-3.5 py-1 ${kickerColor}`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
-          <span>{kicker}</span>
-        </span>
-      )}
+      {kicker && <span className={`kicker-pill ${kickerColor}`}>{kicker}</span>}
       <h2
         className={`font-display mt-3.5 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem] ${titleColor}`}
       >
