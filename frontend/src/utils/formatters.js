@@ -1,3 +1,11 @@
+import { CONTACT } from './constants';
+
+export function buildDirectWhatsAppUrl(
+  message = 'Hello JainLaundry, I would like to inquire about laundry pickup and garment care.',
+) {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export function buildWhatsAppRequestUrl({
   name,
   phone,
@@ -17,7 +25,7 @@ export function buildWhatsAppRequestUrl({
     garmentNote ? `- Garment Notes: ${garmentNote}` : null,
   ].filter(Boolean);
 
-  return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
 export function formatStepIndex(index) {

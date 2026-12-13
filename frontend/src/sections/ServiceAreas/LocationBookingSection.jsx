@@ -5,7 +5,9 @@ import {
   SERVICES_DATA,
   SUGGESTED_LOCALITIES,
 } from '../../data/services';
-import { buildWhatsAppRequestUrl } from '../../utils/formatters';
+import { buildDirectWhatsAppUrl, buildWhatsAppRequestUrl } from '../../utils/formatters';
+import { CONTACT } from '../../utils/constants';
+import { WhatsAppIcon } from '../../components/common/WhatsAppFloatButton';
 import { validatePickupRequest } from '../../utils/validators';
 import { LaundryBagIllustration } from '../../components/animations/GarmentIllustrations';
 import { ActionButton, EditorialSectionHeader } from '../../components/common/EditorialPrimitives';
@@ -136,6 +138,38 @@ export function LocationBookingSection({
                 Creating a request prepares your exact garment and locality details for WhatsApp—we
                 never pretend an unverified slot is auto-booked.
               </p>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-[#0B1F4B]/14 bg-[#FFFDF9] p-5 shadow-sm">
+              <p className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#1AA3D9]">
+                Direct Contact
+              </p>
+              <div className="mt-3 flex flex-col gap-2.5 text-sm font-semibold text-[#0B1F4B]">
+                <a
+                  href={CONTACT.phoneHref}
+                  className="inline-flex items-center gap-2.5 transition hover:text-[#1AA3D9]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
+                  <span>{CONTACT.phoneDisplay}</span>
+                </a>
+                <a
+                  href={CONTACT.emailHref}
+                  className="inline-flex items-center gap-2.5 transition hover:text-[#1AA3D9]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
+                  <span>{CONTACT.email}</span>
+                </a>
+              </div>
+              <a
+                href={buildDirectWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1AA3D9] px-4 py-2 text-xs font-bold tracking-[0.06em] uppercase text-[#FDF9F3] transition hover:bg-[#1186B5]"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" />
+                <span>Direct WhatsApp Message</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
 

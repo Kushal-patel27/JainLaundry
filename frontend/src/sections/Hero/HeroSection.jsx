@@ -1,18 +1,7 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { SERVICES_DATA, SUGGESTED_LOCALITIES } from '../../data/services';
-import {
-  BubblesAndDropletsIllustration,
-  FloatingShirtIllustration,
-  WashingMachineIllustration,
-} from '../../components/animations/GarmentIllustrations';
 import { ActionButton } from '../../components/common/EditorialPrimitives';
-
-const CYCLE_MODES = [
-  { id: 'wash', label: 'Gentle Wash', hint: 'Water-cushioned agitation' },
-  { id: 'steam', label: 'Steam Finish', hint: 'Crisp crease release' },
-  { id: 'dry', label: 'Dry Clean', hint: 'Structured fabric care' },
-];
+import { CareCycleVisualisation } from './CareCycleVisualisation';
 
 export function HeroSection({
   selectedArea,
@@ -20,28 +9,11 @@ export function HeroSection({
   onBookPickup,
   onExploreServices,
 }) {
-  const heroRef = useRef(null);
-  const [cycleMode, setCycleMode] = useState('wash');
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const shirtParallaxY = useTransform(scrollYProgress, [0, 1], [0, -24]);
-  const dropletParallaxY = useTransform(scrollYProgress, [0, 1], [0, 18]);
-
   return (
     <section
       id="home"
-      ref={heroRef}
       className="relative flex flex-col justify-between overflow-hidden bg-[#FDF9F3] fresh-grid-bg lg:min-h-[calc(100vh-72px)]"
     >
-      <div
-        className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[520px] rounded-full water-halo"
-        aria-hidden="true"
-      />
-
       <div className="my-auto w-full grid grid-cols-1 items-center gap-10 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-12 xl:px-16">
         {/* Left Column: Typography & Locality Selector */}
         <div className="relative z-10 lg:col-span-6">
@@ -184,64 +156,9 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        {/* Right Column: Balanced Interactive Laundry Studio */}
+        {/* Right Column: Care Cycle Visualisation */}
         <div className="relative lg:col-span-6">
-          <div className="relative w-full max-w-[660px] lg:ml-auto">
-            <div className="flex items-center justify-between pb-2">
-              <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#0B1F4B]">
-                <span className="h-2 w-2 rounded-full bg-[#1AA3D9] animate-pulse" />
-                Live Cycle Preview
-              </span>
-              <span className="rounded-full bg-[#0B1F4B] px-3 py-1 text-[10px] font-bold tracking-[0.16em] uppercase text-[#BDE6F5]">
-                {CYCLE_MODES.find((c) => c.id === cycleMode)?.hint}
-              </span>
-            </div>
-
-            <div className="relative">
-              <WashingMachineIllustration
-                className="relative z-10 mx-auto max-h-[370px] w-full object-contain"
-                animate
-                mode={cycleMode}
-              />
-
-              <motion.div
-                style={{ y: shirtParallaxY }}
-                className="pointer-events-none absolute top-3 right-1 z-20 hidden w-24 sm:block"
-              >
-                <div className="rounded-2xl border border-[#0B1F4B]/15 bg-[#FDF9F3]/95 p-2 shadow-md">
-                  <FloatingShirtIllustration className="w-full h-auto" animate />
-                </div>
-              </motion.div>
-
-              <motion.div
-                style={{ y: dropletParallaxY }}
-                className="pointer-events-none absolute bottom-6 left-1 z-20 hidden w-20 sm:block"
-              >
-                <div className="rounded-2xl border border-[#1AA3D9]/30 bg-[#FDF9F3]/95 p-1.5 shadow-md">
-                  <BubblesAndDropletsIllustration className="w-full h-auto" animate />
-                </div>
-              </motion.div>
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-[#0B1F4B]/10 pt-3.5">
-              {CYCLE_MODES.map((mode) => {
-                const active = cycleMode === mode.id;
-                return (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    onClick={() => setCycleMode(mode.id)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.04em] transition cursor-pointer ${active
-                      ? 'bg-[#0B1F4B] text-[#FDF9F3] shadow-sm'
-                      : 'bg-[#FDF9F3] text-[#0B1F4B] border border-[#0B1F4B]/15 hover:border-[#1AA3D9]'
-                      }`}
-                  >
-                    {mode.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <CareCycleVisualisation />
         </div>
       </div>
 

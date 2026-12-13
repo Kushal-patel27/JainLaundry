@@ -1,5 +1,7 @@
 import { NAV_ITEMS, UPCOMING_PAGES } from '../../data/navigation';
-import { BRAND } from '../../utils/constants';
+import { BRAND, CONTACT } from '../../utils/constants';
+import { buildDirectWhatsAppUrl } from '../../utils/formatters';
+import { WhatsAppIcon } from '../common/WhatsAppFloatButton';
 
 export function Footer({ onNavigateSection, onNavigatePage }) {
   return (
@@ -28,6 +30,31 @@ export function Footer({ onNavigateSection, onNavigatePage }) {
               {BRAND.supportingLine} Built on trust, clean water freshness, and thoughtful doorstep
               garment care.
             </p>
+            <div className="mt-5 flex flex-col gap-2 text-sm text-[#FDF9F3]/90">
+              <a
+                href={CONTACT.phoneHref}
+                className="inline-flex w-fit items-center gap-2 font-semibold transition hover:text-[#1AA3D9]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
+                <span>{CONTACT.phoneDisplay}</span>
+              </a>
+              <a
+                href={CONTACT.emailHref}
+                className="inline-flex w-fit items-center gap-2 font-semibold transition hover:text-[#1AA3D9]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
+                <span>{CONTACT.email}</span>
+              </a>
+              <a
+                href={buildDirectWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-[#1AA3D9]/45 bg-[#0B1F4B] px-3.5 py-1.5 text-xs font-bold tracking-[0.06em] uppercase text-[#BDE6F5] transition hover:border-[#1AA3D9] hover:text-[#FDF9F3]"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5 text-[#1AA3D9]" />
+                <span>WhatsApp Message</span>
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-3">

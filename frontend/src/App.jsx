@@ -4,6 +4,7 @@ import { ROUTE_PATHS } from './utils/constants';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AppRoutes } from './routes/AppRoutes';
+import { WhatsAppFloatButton } from './components/common/WhatsAppFloatButton';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname || ROUTE_PATHS.home);
@@ -69,6 +70,8 @@ export default function App() {
           onNavigateSection={navigateSection}
           onNavigatePage={navigatePage}
         />
+
+        <WhatsAppFloatButton />
       </div>
     </MotionConfig>
   );

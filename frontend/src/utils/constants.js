@@ -9,6 +9,15 @@ export const BRAND = {
   logoSrc: '/images/logo/jainlaundry-logo.png',
 };
 
+export const CONTACT = {
+  phone: '8696788413',
+  phoneDisplay: '+91 86967 88413',
+  phoneHref: 'tel:+918696788413',
+  whatsappNumber: '918696788413',
+  email: 'Jainlaundry@gmail.com',
+  emailHref: 'mailto:Jainlaundry@gmail.com',
+};
+
 export const COLORS = {
   navy: '#0B1F4B',
   cyan: '#1AA3D9',

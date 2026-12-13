@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import { BRAND } from '../../utils/constants';
+import { BRAND, CONTACT } from '../../utils/constants';
+import { buildDirectWhatsAppUrl } from '../../utils/formatters';
 import { BrandLogo } from '../../components/common/BrandLogo';
 import { ActionButton } from '../../components/common/EditorialPrimitives';
+import { WhatsAppIcon } from '../../components/common/WhatsAppFloatButton';
 import { WaterWaveBackdrop } from '../../components/animations/WaterWaveBackdrop';
 
 export function FinalBrandStatementSection({ onBookPickup, onNavigatePage }) {
@@ -34,13 +36,38 @@ export function FinalBrandStatementSection({ onBookPickup, onNavigatePage }) {
               <span>Schedule a Pickup</span>
               <span aria-hidden="true">→</span>
             </ActionButton>
+            <ActionButton
+              variant="cyan"
+              href={buildDirectWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>WhatsApp Direct</span>
+            </ActionButton>
             <button
               type="button"
               onClick={() => onNavigatePage('/contact')}
               className="rounded-full border border-[#BDE6F5]/40 px-6 py-3.5 text-sm font-semibold text-[#FDF9F3] transition hover:border-[#1AA3D9] hover:text-[#BDE6F5] cursor-pointer"
             >
-              Contact Page (Text Preview)
+              Contact Details
             </button>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[#BDE6F5]/90">
+            <a
+              href={CONTACT.phoneHref}
+              className="font-semibold transition hover:text-[#FDF9F3]"
+            >
+              {CONTACT.phoneDisplay}
+            </a>
+            <span aria-hidden="true" className="text-[#1AA3D9]">•</span>
+            <a
+              href={CONTACT.emailHref}
+              className="font-semibold transition hover:text-[#FDF9F3]"
+            >
+              {CONTACT.email}
+            </a>
           </div>
         </motion.div>
       </div>
