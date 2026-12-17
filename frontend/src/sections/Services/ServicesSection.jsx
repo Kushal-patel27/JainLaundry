@@ -1,38 +1,74 @@
+import { easeOut } from '../../utils/motion';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SERVICE_CATEGORIES, SERVICES_DATA } from '../../data/services';
-import {
-  DeliveryProcessIllustration,
-  FloatingShirtIllustration,
-  FoldedGarmentsIllustration,
-  SteamIronIllustration,
-  WashingDrumIllustration,
-  WashingMachineIllustration,
-} from '../../components/animations/GarmentIllustrations';
 import { EditorialSectionHeader } from '../../components/common/EditorialPrimitives';
 
-function renderServiceIllustration(key, sizeClass = 'w-40 h-40') {
-  switch (key) {
-    case 'foldedGarments':
-      return <FoldedGarmentsIllustration className={sizeClass} />;
-    case 'floatingShirt':
-      return <FloatingShirtIllustration className={sizeClass} />;
-    case 'steamIron':
-      return <SteamIronIllustration className={sizeClass} />;
-    case 'washingDrum':
-      return <WashingDrumIllustration className={sizeClass} />;
-    case 'washingMachine':
-      return <WashingMachineIllustration className={sizeClass} animate={false} />;
-    case 'deliveryProcess':
-      return <DeliveryProcessIllustration className={sizeClass} />;
-    default:
-      return <FoldedGarmentsIllustration className={sizeClass} />;
-  }
+const serviceIcons = {
+  'wash-and-fold': (
+    <>
+      <rect x="2" y="15" width="20" height="6" rx="3" />
+      <rect x="3" y="9" width="18" height="6" rx="3" />
+      <rect x="4" y="3" width="16" height="6" rx="3" />
+      <path stroke="#1AA3D9" d="M7 6h4m2 6h5M5 18h6" />
+    </>
+  ),
+  'wash-and-iron': (
+    <>
+      <path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3H8Z" />
+      <path stroke="#1AA3D9" d="M8 3a4 4 0 0 0 8 0m-3 8h2" />
+    </>
+  ),
+  'steam-ironing': (
+    <>
+      <path d="M2 16c1-5 5-8 11-8h6l3 8H2Zm17-8-1.5-4H9" />
+      <path stroke="#1AA3D9" d="m7 19-1 2m6-2v2m5-2 1 2" />
+    </>
+  ),
+  'dry-cleaning': (
+    <>
+      <path d="M8 3 4 5 2 19l4 1 1-7v8h10v-8l1 7 4-1-2-14-4-2H8Z" />
+      <path stroke="#1AA3D9" d="m8 3 4 10 4-10m-4 10v8" />
+    </>
+  ),
+  'premium-garment-care': (
+    <>
+      <path d="M8 7a2.5 2.5 0 1 1 4 2l-1.5 1v2L2 18a1 1 0 0 0 1 2h17a1 1 0 0 0 .6-1.8L10.5 12" />
+      <path stroke="#1AA3D9" d="m18.5 3 1 3.5L23 8l-3.5 1.5-1 3.5-1-3.5L14 8l3.5-1.5Z" />
+    </>
+  ),
+  'pickup-and-delivery': (
+    <>
+      <path d="M4 17H2V5h12v12H8m6 0h1m4 0h3v-5l-3-4h-5m0 4h8" />
+      <g stroke="#1AA3D9">
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="17" cy="18" r="2" />
+      </g>
+    </>
+  ),
+};
+
+function ServiceLineIcon({ serviceId, className }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="#0B1F4B"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {serviceIcons[serviceId]}
+    </svg>
+  );
 }
 
 export function ServicesSection({ onSelectServiceForPickup }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedId, setExpandedId] = useState(null);
   const [activeServiceId, setActiveServiceId] = useState(SERVICES_DATA[0].id);
 
   const filteredServices = useMemo(() => {
@@ -55,10 +91,13 @@ export function ServicesSection({ onSelectServiceForPickup }) {
     SERVICES_DATA[0];
 
   return (
-    <section id="services" className="scroll-mt-[72px] overflow-hidden border-b border-[#0B1F4B]/12 bg-[#FDF9F3] pt-10 pb-14 sm:pt-12 sm:pb-16">
+    <section
+      id="services"
+      className="scroll-mt-[72px] overflow-hidden border-b border-[#0B1F4B]/12 bg-[#FDF9F3] pt-12 pb-16 sm:pt-16 sm:pb-20"
+    >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-        {/* Top Row: Aligned Edge-to-Edge Header + Search & Category Discovery */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        {/* Top Row: Editorial Header + Search & Category Tabs */}
+        <div className="flex flex-col justify-between gap-5 sm:gap-8 min-[56rem]:flex-row min-[56rem]:items-end">
           <EditorialSectionHeader
             kicker="Service Discovery"
             title="Every garment gets the wash & finish it belongs in."
@@ -66,14 +105,14 @@ export function ServicesSection({ onSelectServiceForPickup }) {
             wide
           />
 
-          <div className="w-full lg:max-w-lg space-y-3">
-            <div className="flex items-center gap-3 rounded-full border-2 border-[#0B1F4B]/15 bg-[#FFFDF9] px-4 py-2.5 focus-within:border-[#1AA3D9]">
+          <div className="w-full min-[56rem]:max-w-sm xl:max-w-md space-y-4">
+            <div className="flex items-center gap-3 rounded-md border border-[#0B1F4B]/20 bg-[#FFFDF9] px-3.5 py-2.5 transition-colors focus-within:border-[#0B1F4B]">
               <svg
                 viewBox="0 0 24 24"
-                className="h-4 w-4 text-[#1AA3D9]"
+                className="h-4 w-4 shrink-0 text-[#0B1F4B]/55"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="1.8"
                 aria-hidden="true"
               >
                 <circle cx="11" cy="11" r="7" />
@@ -83,13 +122,29 @@ export function ServicesSection({ onSelectServiceForPickup }) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Wash & Iron, Steam, Silk..."
+                placeholder="Search services"
                 aria-label="Search garment care services"
-                className="w-full bg-transparent text-sm font-medium text-[#0B1F4B] placeholder:text-[#0B1F4B]/45 focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#0B1F4B] placeholder:text-[#0B1F4B]/45 focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap gap-1.5 lg:justify-end" role="tablist" aria-label="Service categories">
+            <select
+              aria-label="Filter by service category"
+              value={activeCategory}
+              onChange={(event) => setActiveCategory(event.target.value)}
+              className="min-h-12 w-full rounded-md border border-[#0B1F4B]/20 bg-[#FFFDF9] px-3 text-[#0B1F4B] sm:hidden"
+            >
+              {SERVICE_CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category === 'All' ? 'All services' : category}
+                </option>
+              ))}
+            </select>
+            <div
+              className="hidden sm:flex flex-wrap gap-x-4 gap-y-1 border-b border-[#0B1F4B]/12 lg:justify-end"
+              role="tablist"
+              aria-label="Service categories"
+            >
               {SERVICE_CATEGORIES.map((category) => {
                 const selected = activeCategory === category;
                 return (
@@ -99,13 +154,16 @@ export function ServicesSection({ onSelectServiceForPickup }) {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveCategory(category)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+                    className={`relative min-h-11 lg:min-h-0 lg:pb-2.5 text-[13px] font-semibold tracking-[0.04em] transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#0B1F4B] text-[#FDF9F3]'
-                        : 'bg-[#BDE6F5]/45 text-[#0B1F4B] hover:bg-[#BDE6F5]'
+                        ? 'text-[#0B1F4B]'
+                        : 'text-[#0B1F4B]/55 hover:text-[#0B1F4B]'
                     }`}
                   >
                     {category}
+                    {selected && (
+                      <span className="absolute inset-x-0 -bottom-px h-[2px] bg-[#1AA3D9]" />
+                    )}
                   </button>
                 );
               })}
@@ -113,16 +171,16 @@ export function ServicesSection({ onSelectServiceForPickup }) {
           </div>
         </div>
 
-        {/* Balanced 5/7 Full-Screen Explorer */}
-        <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+        {/* Two-Column Editorial Explorer */}
+        <div className="mt-5 sm:mt-9 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left Column: Service Selector */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-2.5">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
             {filteredServices.length === 0 ? (
-              <div className="rounded-3xl border-2 border-dashed border-[#0B1F4B]/20 bg-[#BDE6F5]/25 p-8 text-center">
-                <p className="font-display text-2xl font-bold text-[#0B1F4B]">
+              <div className="rounded-lg border border-[#0B1F4B]/15 bg-[#FFFDF9] p-8 text-center">
+                <p className="font-display text-xl font-bold text-[#0B1F4B]">
                   No matching services found
                 </p>
-                <p className="mt-2 text-sm text-[#0B1F4B]/75">
+                <p className="mt-2 text-sm text-[#0B1F4B]/70">
                   Clear your search or switch back to all care categories.
                 </p>
                 <button
@@ -131,163 +189,200 @@ export function ServicesSection({ onSelectServiceForPickup }) {
                     setActiveCategory('All');
                     setSearchQuery('');
                   }}
-                  className="mt-4 rounded-full bg-[#0B1F4B] px-5 py-2 text-xs font-bold text-[#FDF9F3] cursor-pointer"
+                  className="mt-5 rounded-md bg-[#0B1F4B] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase text-[#FDF9F3] transition-colors hover:bg-[#15316E] cursor-pointer"
                 >
                   Reset filters
                 </button>
               </div>
             ) : (
               filteredServices.map((service) => {
+                const expanded = expandedId === service.id;
                 const isActive = activeService.id === service.id;
                 return (
                   <motion.div
                     key={service.id}
-                    layout
-                    onMouseEnter={() => setActiveServiceId(service.id)}
-                    className={`relative rounded-2xl border transition-all ${
+                    layout="position"
+                    layoutDependency={filteredServices}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.24, ease: easeOut }}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 1024px)').matches) {
+                        setActiveServiceId(service.id);
+                      }
+                    }}
+                    className={`group relative rounded-lg border transition-[background-color,border-color,box-shadow] duration-200 max-lg:has-[[aria-expanded=false]]:shadow-none max-lg:has-[[aria-expanded=false]]:border-[#0B1F4B]/10 ${
                       isActive
-                        ? 'border-[#1AA3D9] bg-[#BDE6F5]/35 shadow-[0_10px_24px_-16px_rgba(11,31,75,0.22)]'
-                        : 'border-[#0B1F4B]/12 bg-[#FFFDF9] hover:border-[#1AA3D9]/60 hover:bg-[#BDE6F5]/15'
+                        ? 'border-[#0B1F4B]/30 shadow-[inset_3px_0_0_#1AA3D9] bg-[#FFFDF9]'
+                        : 'border-[#0B1F4B]/10 bg-[#FFFDF9]/60 hover:border-[#0B1F4B]/25 hover:bg-[#FFFDF9]'
                     }`}
                   >
                     <button
                       type="button"
-                      onClick={() => setActiveServiceId(service.id)}
-                      className="flex w-full items-center justify-between gap-4 p-3.5 text-left sm:px-5 sm:py-4 cursor-pointer"
+                      aria-expanded={expanded}
+                      aria-controls={service.id}
+                      onClick={() => {
+                        setActiveServiceId(service.id);
+                        if (!window.matchMedia('(min-width: 1024px)').matches) {
+                          setExpandedId(expanded ? null : service.id);
+                        }
+                      }}
+                      className="flex w-full items-center justify-between gap-2 p-3.5 text-left sm:gap-4 sm:px-5 sm:py-4 cursor-pointer"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-start gap-3 sm:gap-4">
                         <div
-                          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${
+                          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors ${
                             isActive
-                              ? 'border-[#1AA3D9]/40 bg-[#FDF9F3]'
-                              : 'border-[#0B1F4B]/10 bg-[#BDE6F5]/25'
+                              ? 'border-[#0B1F4B]/20 bg-[#FDF9F3]'
+                              : 'border-[#0B1F4B]/10 bg-[#FDF9F3]/70'
                           }`}
                         >
-                          {renderServiceIllustration(service.illustrationKey, 'w-11 h-11')}
+                          <ServiceLineIcon
+                            serviceId={service.id}
+                            className="h-6 w-6"
+                          />
                         </div>
 
                         <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-xs font-extrabold text-[#1AA3D9]">
+                          <div className="flex flex-wrap items-baseline gap-2.5">
+                            <span
+                              className={`hidden lg:inline font-sans-ui text-xs font-bold tabular-nums ${
+                                isActive ? 'text-[#1AA3D9]' : 'text-[#0B1F4B]/45'
+                              }`}
+                            >
                               {service.number}
                             </span>
-                            <h3 className="font-display text-lg font-bold text-[#0B1F4B] sm:text-xl">
+                            <h3 className="font-display text-base font-bold text-[#0B1F4B] sm:text-[17px]">
                               {service.name}
                             </h3>
-                            <span className="rounded-full bg-[#0B1F4B]/8 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase text-[#0B1F4B]">
+                            <span className="hidden lg:inline text-[10px] font-semibold tracking-[0.16em] uppercase text-[#0B1F4B]/50">
                               {service.category}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs sm:text-sm text-[#0B1F4B]/75">{service.tagline}</p>
-
-                          {isActive && (
-                            <div className="mt-3 space-y-3 border-t border-[#0B1F4B]/10 pt-3 lg:hidden">
-                              <p className="text-sm leading-relaxed text-[#0B1F4B]/85">
-                                {service.description}
-                              </p>
-                              <div className="flex flex-wrap gap-1.5">
-                                {service.careNotes.map((note) => (
-                                  <span
-                                    key={note}
-                                    className="rounded-full bg-[#FDF9F3] px-3 py-1 text-[11px] font-semibold text-[#0B1F4B] border border-[#0B1F4B]/12"
-                                  >
-                                    {note}
-                                  </span>
-                                ))}
-                              </div>
-                              <span
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onSelectServiceForPickup(service.name);
-                                }}
-                                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] uppercase text-[#1AA3D9]"
-                              >
-                                Request {service.name} →
-                              </span>
-                            </div>
-                          )}
+                          <p className="mt-1 text-[13px] leading-relaxed text-[#0B1F4B]/70 sm:text-[13px]">
+                            {service.tagline}
+                          </p>
                         </div>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition ${
+                        className={`hidden lg:block shrink-0 text-sm transition-all ${
                           isActive
-                            ? 'bg-[#0B1F4B] text-[#FDF9F3]'
-                            : 'bg-[#BDE6F5]/45 text-[#0B1F4B]'
+                            ? 'translate-x-0.5 text-[#1AA3D9]'
+                            : 'text-[#0B1F4B]/30 group-hover:translate-x-0.5 group-hover:text-[#0B1F4B]/70'
                         }`}
                       >
                         →
                       </span>
+                      <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 lg:hidden" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                        <path d="M2 8h12" />
+                        <path d="M8 2v12" className={expanded ? "opacity-0 transition-opacity" : "transition-opacity"} />
+                      </svg>
                     </button>
+                    <div id={service.id} inert={!expanded} className="service-details">
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="mx-4 space-y-3 border-t border-[#0B1F4B]/10 py-4">
+                          <p className="text-sm leading-relaxed text-[#0B1F4B]/80">
+                            {service.description}
+                          </p>
+                          <ul className="space-y-1.5">
+                            {service.careNotes.map((note) => (
+                              <li
+                                key={note}
+                                className="flex items-center gap-2 text-xs font-medium text-[#0B1F4B]/80"
+                              >
+                                <span className="text-[#1AA3D9]" aria-hidden="true">
+                                  —
+                                </span>
+                                <span>{note}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <button type="button" onClick={() => onSelectServiceForPickup(service.name)}
+                            className="min-h-12 w-full rounded-xl bg-[#0B1F4B] px-3 py-3 text-sm font-semibold text-white">
+                            Book {service.name} →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 );
               })
             )}
           </div>
 
-          {/* Right Column: Full-Height Studio Showcase */}
-          <div className="hidden lg:col-span-7 lg:flex">
-            <AnimatePresence mode="wait">
+          {/* Right Column: Editorial Service Specification */}
+          <div className="relative hidden lg:col-span-7 lg:flex">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.article
                 key={activeService.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="flex w-full flex-col justify-between rounded-[2rem] border-2 border-[#0B1F4B]/14 bg-gradient-to-br from-[#BDE6F5]/45 via-[#FDF9F3] to-[#BDE6F5]/25 p-10 shadow-[0_24px_54px_-24px_rgba(11,31,75,0.22)]"
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.22, ease: easeOut }}
+                className="flex w-full flex-col justify-between rounded-lg border border-[#0B1F4B]/15 bg-[#FFFDF9] p-9 xl:p-11"
               >
-                <div className="flex items-center justify-between border-b border-[#0B1F4B]/12 pb-5">
-                  <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#1AA3D9]">
-                    Service · {activeService.number}
+                <div className="flex items-center justify-between border-b border-[#0B1F4B]/10 pb-5">
+                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#0B1F4B]/60 tabular-nums">
+                    Service {activeService.number}
                   </span>
-                  <span className="rounded-full bg-[#0B1F4B] px-4 py-1 text-[11px] font-bold tracking-[0.12em] uppercase text-[#FDF9F3]">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1AA3D9]">
                     {activeService.category}
                   </span>
                 </div>
 
-                <div className="my-8 flex flex-1 items-center gap-8">
-                  <div className="flex h-60 w-60 shrink-0 items-center justify-center rounded-3xl border border-[#0B1F4B]/12 bg-[#FDF9F3] p-5 shadow-sm">
-                    {renderServiceIllustration(activeService.illustrationKey, 'w-48 h-48')}
+                <div className="my-8 flex flex-1 items-center gap-8 xl:gap-10">
+                  <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-lg border border-[#0B1F4B]/10 bg-[#FDF9F3]">
+                    <ServiceLineIcon
+                      serviceId={activeService.id}
+                      className="h-20 w-20"
+                    />
                   </div>
 
-                  <div className="flex-1 space-y-4">
-                    <h3 className="font-display text-4xl font-extrabold text-[#0B1F4B] xl:text-5xl">
+                  <div className="flex-1 space-y-3.5">
+                    <h3 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#0B1F4B] xl:text-4xl">
                       {activeService.name}
                     </h3>
-                    <p className="text-lg font-semibold text-[#1AA3D9]">
+                    <p className="text-base font-semibold text-[#1AA3D9]">
                       {activeService.tagline}
                     </p>
-                    <p className="text-base leading-relaxed text-[#0B1F4B]/82">
+                    <p className="max-w-xl text-[15px] leading-relaxed text-[#0B1F4B]/78">
                       {activeService.description}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap gap-2.5">
-                    {activeService.careNotes.map((note) => (
-                      <span
-                        key={note}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#0B1F4B]/15 bg-[#FDF9F3] px-4 py-2 text-xs font-semibold text-[#0B1F4B]"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
-                        {note}
-                      </span>
-                    ))}
+                  <div className="border-t border-[#0B1F4B]/10 pt-5">
+                    <p className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#0B1F4B]/50">
+                      Included Care Standards
+                    </p>
+                    <div className="mt-3 grid grid-cols-3 gap-4">
+                      {activeService.careNotes.map((note) => (
+                        <div
+                          key={note}
+                          className="border-l border-[#1AA3D9]/50 pl-3 text-xs font-medium leading-snug text-[#0B1F4B]/85"
+                        >
+                          {note}
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-[#0B1F4B]/12 pt-6">
-                    <span className="text-xs font-semibold text-[#0B1F4B]/65">
+                  <div className="mt-7 flex items-center justify-between border-t border-[#0B1F4B]/10 pt-6">
+                    <span className="text-xs font-medium text-[#0B1F4B]/60">
                       Ready for doorstep collection
                     </span>
                     <button
                       type="button"
                       onClick={() => onSelectServiceForPickup(activeService.name)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0B1F4B] px-6 py-3 text-xs font-bold tracking-[0.12em] uppercase text-[#FDF9F3] transition hover:bg-[#1AA3D9] cursor-pointer"
+                      className="inline-flex items-center gap-2.5 rounded-md bg-[#0B1F4B] px-5 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FDF9F3] transition-colors hover:bg-[#15316E] cursor-pointer"
                     >
                       <span>Select for Pickup</span>
-                      <span aria-hidden="true">→</span>
+                      <span aria-hidden="true" className="text-[#1AA3D9]">
+                        →
+                      </span>
                     </button>
                   </div>
                 </div>

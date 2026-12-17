@@ -1,3 +1,4 @@
+import { reveal } from '../../utils/motion';
 import { motion } from 'framer-motion';
 
 export function EditorialSectionHeader({
@@ -16,10 +17,7 @@ export function EditorialSectionHeader({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      {...reveal()}
       className={`flex ${widthClass} flex-col ${alignClass}`}
     >
       {kicker && <span className={`kicker-pill ${kickerColor}`}>{kicker}</span>}
@@ -48,7 +46,7 @@ export function ActionButton({
   className = '',
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold tracking-[0.02em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1AA3D9] cursor-pointer';
+    'inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold tracking-[0.02em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1AA3D9] cursor-pointer';
   const variants = {
     primary:
       'bg-[#0B1F4B] text-[#FDF9F3] hover:bg-[#15316E] border border-[#0B1F4B] shadow-sm',

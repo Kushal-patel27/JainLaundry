@@ -3,3 +3,57 @@
     letter-spacing: 0.16em;
   }
 }
+@media (width < 40rem) {
+  #home {
+    scroll-margin-top: 4rem;
+  }
+
+  main :is(h1, h2, h3) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  main h1, main h2 {
+    font-size: clamp(1.75rem, 7.8vw, 2.125rem);
+    line-height: 1.12;
+  }
+
+  #home h1 {
+    font-size: clamp(2.25rem, 10.8vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  main :is(section, article, div), footer div {
+    min-width: 0;
+  }
+
+  main :is(p, a), footer {
+    overflow-wrap: anywhere;
+  }
+
+  main section > .px-5, main > .px-5, footer > .px-5 {
+    padding-inline: 1rem;
+  }
+
+  main :is(input, textarea, select) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  main :is(select, textarea, input:not([type=checkbox])) {
+    scroll-margin-block: 5rem;
+  }
+
+  footer li button, footer li a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-align: left;
+  }
+
+  #contact button, #contact a {
+    justify-content: center;
+    width: 100%;
+  }
+}

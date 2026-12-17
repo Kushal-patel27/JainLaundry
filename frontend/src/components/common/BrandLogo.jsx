@@ -89,24 +89,24 @@ export function BrandLogo({ variant = 'default', onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group inline-flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1AA3D9] rounded-xl cursor-pointer"
+      className="group inline-flex items-center gap-1.5 sm:gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1AA3D9] rounded-xl cursor-pointer"
       aria-label="JainLaundry Home"
     >
-      <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-[#FDF9F3] ring-1 ring-[#0B1F4B]/15 transition-transform duration-300 group-hover:scale-[1.04]">
+      <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center overflow-hidden rounded-xl bg-[#FDF9F3] ring-1 ring-[#0B1F4B]/15 transition-transform duration-300 group-hover:scale-[1.04]">
         <HeaderWasherIcon className="h-10 w-10" />
       </div>
 
       {/* Typography matching user specification: Bold geometric JAIN + wide-spaced LAUNDRY */}
       <div className="flex flex-col items-center leading-none">
-        <span className="font-display text-[1.45rem] font-extrabold tracking-[0.06em] text-[#0B1F4B]">
+        <span className="font-display text-xl sm:text-[1.45rem] font-extrabold tracking-[0.06em] text-[#0B1F4B]">
           JAIN
         </span>
         <div className="mt-1 flex items-center gap-1.5">
-          <span className="h-[2px] w-3 rounded-full bg-[#1AA3D9]" />
-          <span className="font-sans-ui text-[9px] font-bold tracking-[0.38em] text-[#0B1F4B] uppercase pl-[0.38em]">
+          <span className="h-[2px] w-2 sm:w-3 rounded-full bg-[#1AA3D9]" />
+          <span className="font-sans-ui text-[9px] font-bold tracking-[0.24em] sm:tracking-[0.38em] text-[#0B1F4B] uppercase pl-[0.38em]">
             LAUNDRY
           </span>
-          <span className="h-[2px] w-3 rounded-full bg-[#1AA3D9]" />
+          <span className="h-[2px] w-2 sm:w-3 rounded-full bg-[#1AA3D9]" />
         </div>
       </div>
     </button>

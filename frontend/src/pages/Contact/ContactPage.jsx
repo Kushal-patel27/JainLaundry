@@ -21,7 +21,7 @@ export function ContactPage({ onBackHome }) {
   return (
     <main className="min-h-[70vh] w-full bg-[#FDF9F3] py-8 sm:py-12">
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 gap-8 rounded-[2rem] border border-[#0B1F4B]/14 bg-[#FFFDF9] p-8 sm:p-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 rounded-[2rem] border border-[#0B1F4B]/14 bg-[#FFFDF9] p-5 sm:p-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="kicker-pill inline-flex items-center gap-2 rounded-full border border-[#1AA3D9]/35 bg-[#BDE6F5]/50 px-3.5 py-1 text-[#0B1F4B]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9]" />
@@ -38,13 +38,13 @@ export function ContactPage({ onBackHome }) {
             <div className="mt-8 space-y-4">
               <a
                 href={CONTACT.phoneHref}
-                className="flex items-center justify-between rounded-2xl border border-[#0B1F4B]/14 bg-[#FDF9F3] p-4 transition hover:border-[#1AA3D9]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#0B1F4B]/14 bg-[#FDF9F3] p-4 transition hover:border-[#1AA3D9]"
               >
                 <div>
                   <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-[#1AA3D9]">
                     Phone & WhatsApp
                   </p>
-                  <p className="mt-1 font-display text-lg font-bold text-[#0B1F4B]">
+                  <p className="mt-1 font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
                     {CONTACT.phoneDisplay}
                   </p>
                 </div>
@@ -53,13 +53,13 @@ export function ContactPage({ onBackHome }) {
 
               <a
                 href={CONTACT.emailHref}
-                className="flex items-center justify-between rounded-2xl border border-[#0B1F4B]/14 bg-[#FDF9F3] p-4 transition hover:border-[#1AA3D9]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#0B1F4B]/14 bg-[#FDF9F3] p-4 transition hover:border-[#1AA3D9]"
               >
                 <div>
                   <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-[#1AA3D9]">
                     Email
                   </p>
-                  <p className="mt-1 font-display text-lg font-bold text-[#0B1F4B]">
+                  <p className="mt-1 font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
                     {CONTACT.email}
                   </p>
                 </div>
@@ -74,7 +74,7 @@ export function ContactPage({ onBackHome }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#0B1F4B]/12 bg-[#FDF9F3] p-6 sm:p-8 lg:col-span-6">
+          <div className="rounded-2xl border border-[#0B1F4B]/12 bg-[#FDF9F3] p-4 sm:p-8 lg:col-span-6">
             <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-[#1AA3D9]">
               Quick WhatsApp Message
             </p>

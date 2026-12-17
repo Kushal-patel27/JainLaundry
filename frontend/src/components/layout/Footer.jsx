@@ -6,8 +6,8 @@ import { WhatsAppIcon } from '../common/WhatsAppFloatButton';
 export function Footer({ onNavigateSection, onNavigatePage }) {
   return (
     <footer className="border-t border-[#BDE6F5]/15 bg-[#071536] text-[#FDF9F3]/85">
-      <div className="w-full px-5 py-14 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div className="w-full px-5 pt-10 pb-20 sm:py-14 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5">
               <div className="rounded-xl bg-[#FDF9F3] p-2">
@@ -61,7 +61,7 @@ export function Footer({ onNavigateSection, onNavigatePage }) {
             <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1AA3D9]">
               Landing Sections
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 sm:block sm:space-y-2.5 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
                   <button
@@ -80,7 +80,7 @@ export function Footer({ onNavigateSection, onNavigatePage }) {
             <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1AA3D9]">
               Upcoming Pages (Text Preview)
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 sm:gap-y-2.5 text-sm">
               {UPCOMING_PAGES.map((page) => (
                 <li key={page.path}>
                   <button

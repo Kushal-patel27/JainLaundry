@@ -22,19 +22,19 @@ export default function App() {
       window.history.pushState({}, '', path);
     }
     setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const navigateSection = useCallback(
     (sectionId) => {
       const scrollToTarget = () => {
         if (sectionId === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'auto' });
           return;
         }
         const el = document.getElementById(sectionId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
         }
       };
 

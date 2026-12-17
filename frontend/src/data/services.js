@@ -8,7 +8,6 @@ export const SERVICES_DATA = [
     description:
       'Designed for daily wear, linens, and household essentials. Garments are separated by color and weight, cleansed with gentle cycles, and folded cleanly for immediate wardrobe placement.',
     careNotes: ['Color-separated loads', 'Gentle drum agitation', 'Crisp stack folding'],
-    illustrationKey: 'foldedGarments',
     accent: 'sage',
   },
   {
@@ -20,7 +19,6 @@ export const SERVICES_DATA = [
     description:
       'Ideal for workwear, shirts, trousers, and daily kurtas. Every piece moves from controlled washing directly to measured steam pressing so collars, cuffs, and seams sit effortlessly.',
     careNotes: ['Measured water temperature', 'Collar & cuff detailing', 'Hanger or folded finish'],
-    illustrationKey: 'floatingShirt',
     accent: 'cyan',
   },
   {
@@ -32,7 +30,6 @@ export const SERVICES_DATA = [
     description:
       'High-precision steam pressing removes creases without scorching fibers or flattening natural fabric texture—keeping formal wear and soft weaves structured and breathable.',
     careNotes: ['Zero direct scorch risk', 'Fiber-safe steam flow', 'Ready-to-wear presentation'],
-    illustrationKey: 'steamIron',
     accent: 'sage',
   },
   {
@@ -44,7 +41,6 @@ export const SERVICES_DATA = [
     description:
       'Reserved for suits, blazers, silk, wool, and structured garments that cannot meet standard water immersion. Preserves shape, lining, dye depth, and crisp drape.',
     careNotes: ['Shape-preserving process', 'Spot attention prior to clean', 'Protective garment cover'],
-    illustrationKey: 'washingDrum',
     accent: 'navy',
   },
   {
@@ -56,7 +52,6 @@ export const SERVICES_DATA = [
     description:
       'Tailored handling for embellished outfits, fine knits, and delicate fabrics. Inspected piece by piece before and after care so trims, buttons, and embroidery remain intact.',
     careNotes: ['Piece-by-piece inspection', 'Low-tension drying', 'Thoughtful packaging'],
-    illustrationKey: 'washingMachine',
     accent: 'cyan',
   },
   {
@@ -68,7 +63,6 @@ export const SERVICES_DATA = [
     description:
       'Dedicated collection bags, transparent handoff at your doorstep, and careful return once your garments are finished—bringing thoughtful laundry care to your schedule.',
     careNotes: ['Reusable collection bags', 'Scheduled doorstep handoff', 'Direct WhatsApp coordination'],
-    illustrationKey: 'deliveryProcess',
     accent: 'navy',
   },
 ];

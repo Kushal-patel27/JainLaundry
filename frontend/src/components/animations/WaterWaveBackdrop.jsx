@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Layered animated water-wave backdrop for the Navy Final Brand Statement (Section 8)
@@ -101,6 +101,7 @@ function renderTimelineIcon(step) {
 }
 
 export function ContinuousJourneyConnector() {
+  const reduceMotion = useReducedMotion();
   const nodes = ['01', '02', '03', '04'];
 
   return (
@@ -129,10 +130,8 @@ export function ContinuousJourneyConnector() {
           strokeWidth="2"
           strokeDasharray="6 6"
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          whileInView={reduceMotion ? undefined : { strokeDashoffset: [0, -24] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
         />
       </svg>
 
@@ -141,9 +140,12 @@ export function ContinuousJourneyConnector() {
         <div key={step} className="relative z-10 flex justify-center">
           <motion.div
             initial={{ scale: 0.7, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.45, delay: idx * 0.15 }}
+            whileInView={{ scale: 1, opacity: 1, y: [0, -2.5, 0] }}
+            transition={{
+              scale: { duration: 0.45, delay: idx * 0.05 },
+              opacity: { duration: 0.45, delay: idx * 0.05 },
+              y: { duration: 3, repeat: Infinity, delay: idx * 0.35, ease: 'easeInOut' },
+            }}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-white"
           >
             {renderTimelineIcon(step)}

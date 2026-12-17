@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 
 const STAGES = [
   {
@@ -39,7 +39,7 @@ const STAGES = [
   },
 ];
 
-const STAGE_DURATION_MS = 1650;
+const STAGE_DURATION_MS = 2800;
 
 // Official J-drum geometry centered symmetrically inside the cabinet at (230, 250)
 const DRUM_CX = 230;
@@ -56,19 +56,21 @@ const DRUM_APERTURE_CLIP =
 export function CareCycleVisualisation() {
   const [stageIndex, setStageIndex] = useState(0);
   const [cycleRunKey, setCycleRunKey] = useState(0);
+  const container = useRef(null);
+  const inView = useInView(container, { margin: '120px 0px' });
   const reduceMotion = useReducedMotion();
 
   const activeStage = STAGES[stageIndex];
 
   useEffect(() => {
-    if (reduceMotion) return undefined;
+    if (reduceMotion || !inView) return undefined;
 
     const timer = window.setInterval(() => {
       setStageIndex((prev) => (prev + 1) % STAGES.length);
     }, STAGE_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [cycleRunKey, reduceMotion]);
+  }, [cycleRunKey, reduceMotion, inView]);
 
   const handleSelectStage = (index) => {
     setStageIndex(index);
@@ -87,26 +89,26 @@ export function CareCycleVisualisation() {
   const waterTranslateY = isEntry ? 95 : isWash ? 20 : isWater ? -26 : isSteam ? 18 : 0;
 
   return (
-    <div className="w-full max-w-[540px] lg:ml-auto">
+    <div ref={container} className="w-full max-w-[540px] mx-auto lg:mr-0">
       {/* Header */}
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#0B1F4B]/10 pb-3">
+      <div className="mb-3 flex min-h-14 items-center justify-between gap-2 border-b border-[#0B1F4B]/10 pb-3">
         <div>
           <p className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#1AA3D9]">
             Care Cycle Visualisation
           </p>
-          <p className="text-xs font-semibold text-[#0B1F4B]">
+          <p className="hidden sm:block text-xs font-semibold text-[#0B1F4B]">
             Inside the JainLaundry J-Drum Wash
           </p>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={activeStage.id}
             initial={reduceMotion ? false : { opacity: 0, y: 3 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -3 }}
-            transition={{ duration: 0.22 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#0B1F4B]/12 bg-[#BDE6F5]/35 px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase text-[#0B1F4B]"
+            transition={{ duration: reduceMotion ? 0 : 0.14 }}
+            className="inline-flex w-36 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#0B1F4B]/12 bg-[#BDE6F5]/35 px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase text-[#0B1F4B]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#1AA3D9] animate-pulse" />
             {activeStage.badge}
@@ -116,8 +118,8 @@ export function CareCycleVisualisation() {
 
       {/* Centerpiece SVG + Stage Controls */}
       <div className="flex flex-col items-center">
-        <div className="relative w-full max-w-[360px]">
-          <svg
+        <div className="relative aspect-[460/420] w-full max-w-[360px]">
+          {inView && <svg
             viewBox="0 0 460 420"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -721,19 +723,19 @@ export function CareCycleVisualisation() {
               {/* Unified Official JainLaundry J-Drum Silhouette */}
               <path d={OFFICIAL_J_DRUM_PATH} fill="#0B1F4B" />
             </motion.g>
-          </svg>
+          </svg>}
         </div>
 
         {/* Stage Status + 5-Stage Loop Bar */}
         <div className="mt-3 w-full max-w-[360px] border-t border-[#0B1F4B]/12 pt-3">
-          <div className="flex items-center justify-between gap-2 text-[11px]">
-            <AnimatePresence mode="wait">
+          <div className="flex min-h-5 items-center justify-between gap-2 text-[11px]">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={activeStage.id}
                 initial={reduceMotion ? false : { opacity: 0, y: 3 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: -3 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: reduceMotion ? 0 : 0.14 }}
                 className="font-medium text-[#0B1F4B]/80"
               >
                 <span className="mr-2 font-semibold text-[#1AA3D9]">{activeStage.number}</span>
@@ -757,25 +759,25 @@ export function CareCycleVisualisation() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => handleSelectStage(index)}
-                  className="group flex flex-col items-start text-left focus:outline-none cursor-pointer"
+                  className="group flex min-h-11 flex-col justify-center items-start text-left focus:outline-none cursor-pointer"
                 >
                   <span className="relative block h-[2px] w-full overflow-hidden bg-[#0B1F4B]/15 group-hover:bg-[#0B1F4B]/30">
                     {completed && <span className="absolute inset-0 bg-[#0B1F4B]/45" />}
                     {selected && (
                       <motion.span
-                        key={`progress-${cycleRunKey}-${stageIndex}`}
+                        key={`progress-${inView}-${cycleRunKey}-${stageIndex}`}
                         className="absolute inset-0 origin-left bg-[#1AA3D9]"
                         initial={reduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{
-                          duration: reduceMotion ? 0 : STAGE_DURATION_MS / 1000,
+                          duration: reduceMotion || !inView ? 0 : STAGE_DURATION_MS / 1000,
                           ease: 'linear',
                         }}
                       />
                     )}
                   </span>
                   <span
-                    className={`mt-1.5 whitespace-nowrap text-[10px] font-medium tracking-[0.03em] transition-colors ${
+                    className={`mt-1.5 text-[11px] sm:text-[10px] font-medium tracking-[0.03em] transition-colors ${
                       selected
                         ? 'text-[#0B1F4B] font-semibold'
                         : completed
